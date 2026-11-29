@@ -6,6 +6,13 @@ class Quadsilicon < Formula
   license "Apache-2.0"
   head "https://github.com/reinlemmens/quadsilicon-driver.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/reinlemmens/homebrew-tap/releases/download/quadsilicon-0.1.0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8e5e6f70b8e3459b814691f49e72a75793e044fef9bc43816bc92208c30220a5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1a5368fa29de67cbb3339bc34ba45733ca353a71e0dfa0385eaa8b88a7a7179d"
+  end
+
   depends_on "libusb" => :build
   depends_on arch: :arm64
   depends_on macos: :sonoma
