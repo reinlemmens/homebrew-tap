@@ -17,8 +17,8 @@ jobs:
   test-bot:
     strategy:
       matrix:
-        # QuadSilicon is Apple Silicon only, macOS 14+: one arm64 bottle per macOS release.
-        os: [ macos-14, macos-15, macos-26 ]
+        # Apple Silicon only. GitHub has no macOS 14 runner any more: Sonoma builds from source.
+        os: [ macos-15, macos-26 ]
       fail-fast: false
     runs-on: ${{ matrix.os }}
     permissions:
