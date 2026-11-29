@@ -6,8 +6,8 @@ class Quadsilicon < Formula
   license "Apache-2.0"
   head "https://github.com/reinlemmens/quadsilicon-driver.git", branch: "main"
 
+  depends_on "libusb" => :build
   depends_on arch: :arm64
-  depends_on "libusb"
   depends_on macos: :sonoma
 
   def install
