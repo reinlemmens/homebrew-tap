@@ -28,14 +28,18 @@ jobs:
         id: set-up-homebrew
         uses: Homebrew/actions/setup-homebrew@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
 
+      # Fixed bot identity: the GitHub account's public email must not end up in commits.
       - name: Set up git
-        id: git_setup
-        uses: Homebrew/actions/git-user-config@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        run: |
+          git config --global user.name "Rein Lemmens"
+          git config --global user.email "rein@sweele.be"
 
       - name: Bump formulae and casks
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
-          HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
+          HOMEBREW_GIT_NAME: Rein Lemmens
+          HOMEBREW_GIT_EMAIL: rein@sweele.be
+          HOMEBREW_GIT_COMMITTER_NAME: Rein Lemmens
+          HOMEBREW_GIT_COMMITTER_EMAIL: rein@sweele.be
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
         run: brew bump --no-fork --open-pr --bump-synced --tap="$TAP_NAME"

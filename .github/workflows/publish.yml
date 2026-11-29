@@ -33,16 +33,20 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Fixed bot identity: the GitHub account's public email must not end up in commits.
       - name: Set up git
-        id: git_setup
-        uses: Homebrew/actions/git-user-config@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        run: |
+          git config --global user.name "Rein Lemmens"
+          git config --global user.email "rein@sweele.be"
 
       - name: Pull bottles
         id: pull_bottles
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
-          HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
+          HOMEBREW_GIT_NAME: Rein Lemmens
+          HOMEBREW_GIT_EMAIL: rein@sweele.be
+          HOMEBREW_GIT_COMMITTER_NAME: Rein Lemmens
+          HOMEBREW_GIT_COMMITTER_EMAIL: rein@sweele.be
           HEAD_SHA: ${{ inputs.head_sha }}
           PULL_REQUEST: ${{ inputs.pull_request }}
         run: |
